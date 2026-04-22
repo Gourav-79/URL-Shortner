@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A simple, self-hosted URL shortener built with Flask and SQLite." />
+  <title>URL Shortener</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="container">
+
+    <!-- Page header -->
+    <header>
+      <h1>🔗 URL Shortener</h1>
+      <p>Paste a long URL and get a short, shareable link instantly.</p>
+    </header>
+
+    <!-- Flash messages (success / error) -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <!-- Shorten form -->
+    <div class="card" id="shorten-card">
+      <form method="POST" action="{{ url_for('index') }}">
+        <div class="form-group">
+          <input
+            type="url"
+            name="url"
+            id="url-input"
+            placeholder="https://example.com/very/long/url"
+            required
+            autocomplete="off"
+          />
+          <button type="submit" class="btn" id="shorten-btn">Shorten</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Previously shortened URLs -->
+    <div class="card" id="url-list-card">
+      <h2 class="url-list-title">Recent Links</h2>
+
+      {% if urls %}
+        <table class="url-table">
+          <thead>
+            <tr>
+              <th>Short URL</th>
+              <th>Original URL</th>
+              <th>Created</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for url in urls %}
+              <tr>
+                <td>
+                  <a href="/{{ url['short_id'] }}" target="_blank" rel="noopener">
+                    /{{ url['short_id'] }}
+                  </a>
+                </td>
+                <td>
+                  <span class="original-url" title="{{ url['original_url'] }}">
+                    {{ url['original_url'] }}
+                  </span>
+                </td>
+                <td class="date">{{ url['created_at'][:10] }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p class="empty-state">No URLs shortened yet. Try one above! ☝️</p>
+      {% endif %}
+    </div>
+
+  </div>
+
+  <footer>
+    Built with <a href="https://flask.palletsprojects.com/" target="_blank" rel="noopener">Flask</a> &amp; SQLite
+  </footer>
+</body>
+</html>

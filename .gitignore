@@ -1,0 +1,15 @@
+# Database (auto-created at runtime)
+database.db
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environment
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
